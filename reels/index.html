@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스 기획부터 편집까지 | 플로우애즈</title>
+<meta name="description" content="휴대폰으로 찍어만 주세요. 기획과 편집은 저희가 합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<style>
+/* 8판: 플로우애즈 홈페이지와 같은 검은 바탕. 강조색은 라임 하나, 움직이는 것은 영상뿐 */
+:root{color-scheme:dark;--bg:#0e0e0e;--ink:#fff;--dark:#0e0e0e;--sub:#b5b5b5;--line:#333;--soft:#1e1e1e;--lime:#A9FF00;--red:#E5352B;--pad:clamp(20px,5vw,48px);--sec:clamp(88px,13vw,168px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,sans-serif;font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.015em}
+.w{max-width:1160px;margin:0 auto;padding-inline:var(--pad)}
+section{padding-block:var(--sec)}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.24}
+h1{font-size:clamp(34px,9.4vw,76px)}
+h2{font-size:clamp(32px,8.6vw,60px)}
+h3{letter-spacing:-.035em;line-height:1.35}
+h3,p{text-wrap:balance}
+p{color:var(--sub)}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border:0;border-radius:14px;background:var(--lime);color:var(--dark);font-size:19px;font-weight:750;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9bea00}
+.btn:disabled,.btn[aria-disabled=true]{background:#333;color:#aaa;cursor:not-allowed}
+
+/* 1 히어로 */
+em{font-style:normal;color:var(--lime)}
+.hero{padding-block:clamp(56px,9vw,96px)}
+.lead{margin-top:22px;font-size:clamp(18px,4.9vw,23px);line-height:1.5;font-weight:600;color:#dcdcdc}
+.ig{position:absolute;left:74%;top:21%;width:21%;height:auto;transform:rotate(10deg)}
+.ray{position:absolute;left:74%;top:40.5%;width:13%;height:auto}
+/* 검은 바탕 그림이라 lighten으로 배경을 없앤다 */
+.scene{position:relative;width:100%;max-width:480px;margin:44px auto 0}
+.sad{display:block;width:100%;height:auto;mix-blend-mode:lighten}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#222}
+
+/* 2 비교 */
+.cmp{background:var(--soft)}
+.pair{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 clamp(20px,5.5vw,36px)}
+.pair p{margin-top:12px;font-size:clamp(14px,3.8vw,17px);line-height:1.4;font-weight:700;text-align:center}
+.pair p:last-child{color:var(--ink)}
+/* 빈칸: 단어가 위로 돌다가 「기획」에서 멈춘다 */
+.blank{position:relative;overflow:hidden;display:inline-block;width:2.1em;height:1.2em;margin:0 .06em;border:.05em dashed var(--lime);border-radius:.16em;vertical-align:-.23em}
+.reel{position:absolute;inset:0 0 auto;display:block}
+.reel span{display:block;height:1.1em;line-height:1.1em;text-align:center;white-space:nowrap;color:#8f8f8f}
+.reel span:last-child{color:var(--lime)}
+.grid{display:grid;gap:64px;margin-top:36px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pick p{width:100%;margin-bottom:4px;font-size:16px}
+.pick button{min-height:48px;padding:0 18px;border:1.5px solid #8a8a8a;border-radius:999px;background:#2a2a2a;font-size:16px;font-weight:650;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+.see{width:100%;margin-top:28px}
+.it h3{font-size:min(28px,13cqw);font-weight:800;margin-bottom:12px;text-align:center;white-space:nowrap}
+.pair>div{align-self:end}
+.l{container-type:inline-size;position:relative;z-index:1}.l p{white-space:nowrap;min-height:2.8em}
+.v{position:relative}
+.ar{position:absolute;z-index:1;top:50%;right:calc(clamp(20px,5.5vw,36px)/-2);translate:50% -50%;width:clamp(44px,11vw,60px);aspect-ratio:1;border-radius:50%;background:var(--red);border:3px solid var(--soft);display:grid;place-items:center}
+.ar svg{width:56%}
+.note{margin-top:44px;font-size:13px;color:#8f8f8f}
+
+/* 2-0 중간 구간: 사장님 혼잣말이 한 줄씩 켜지고 「이유는 따로 있습니다」로 넘어간다 */
+.bump{padding-block:clamp(96px,16vw,190px) clamp(40px,6vw,80px);background:var(--soft)}
+.bump p{font-size:clamp(27px,7.6vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.34;color:#8a8a8a}
+.bump p+p{margin-top:clamp(18px,3vw,30px)}
+.bump .end{margin-top:clamp(72px,11vw,130px);color:var(--ink)}
+.bump.mo p{opacity:0;transform:translateY(1.5rem);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),color .5s}
+.bump.mo p.in{opacity:1;transform:none}
+.bump p.on{color:var(--ink)}
+
+/* 3 이유: 고객의 말은 말풍선, 답은 핵심 구절만 라임, 그림은 좌우로 번갈아 */
+.why ol{list-style:none;padding:0;margin-top:clamp(64px,11vw,120px);display:grid;gap:clamp(92px,15vw,150px)}
+.why li{display:grid;gap:20px}
+.pic{border-radius:24px;background:#202020;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto}
+.pic text{font-family:Pretendard,sans-serif;font-weight:700;letter-spacing:-.03em}
+.why h3{position:relative;width:fit-content;max-width:100%;padding:18px 24px;border-radius:24px;background:#ececec;color:#161616;font-size:clamp(22px,6vw,30px);font-weight:750;line-height:1.3}
+.why h3:after{content:"";position:absolute;left:30px;bottom:-15px;border:solid transparent;border-width:16px 19px 0 0;border-top-color:#ececec}
+.why li p{margin-top:30px;font-size:clamp(24px,6.5vw,34px);font-weight:800;line-height:1.36;letter-spacing:-.045em;color:var(--ink)}
+.why em{white-space:nowrap}
+.why.mo li>*{opacity:0;transform:translateY(2rem);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.why.mo li.in>*{opacity:1;transform:none}
+.why.mo li.in>div:last-child{transition-delay:.12s}
+
+/* 그림이 화면에 들어오면 속이 한 번만 움직인다 */
+.why.mo .q,.why.mo .dot,.why.mo .ply{opacity:0}
+.why.mo .drop{stroke-dasharray:1;stroke-dashoffset:1}
+.why.mo .say,.why.mo .fill{transform-box:fill-box}
+.why.mo .say{opacity:0;transform:scale(.5);transform-origin:80% 100%}
+.why.mo .fill{transform:scaleY(.05);transform-origin:50% 100%}
+.why.mo .go .q{opacity:1;transition:opacity .4s 1s}
+.why.mo .go .drop{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s .4s cubic-bezier(.5,0,.3,1)}
+.why.mo .go .dot{opacity:1;transition:opacity .3s 1.2s}
+.why.mo .go .say{opacity:1;transform:none;transition:opacity .2s 1s,transform .55s 1s cubic-bezier(.16,1,.3,1)}
+.why.mo .go .fill{transform:none;transition:transform 1.5s .4s cubic-bezier(.16,1,.3,1)}
+.why.mo .go .ply{opacity:1;transition:opacity .3s 1.5s}
+
+/* 5 후기 */
+.rvh{font-size:clamp(25px,7.2vw,60px)}
+.rv{display:grid;gap:28px;margin-top:clamp(36px,5vw,64px)}
+.rv figure{max-width:440px;border-radius:22px;overflow:hidden;background:#fff}
+.rv .cap{background:#bacee0;padding:14px 4px}
+.rv img{display:block;width:100%;height:auto}
+.rv figcaption{padding:22px 16px 24px;text-align:center;color:#111;font-size:clamp(20px,5.4vw,22px);font-weight:800;letter-spacing:-.04em;line-height:1.36}
+.rv small{display:block;margin-top:8px;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#666}
+
+/* 6 가격 */
+.price{background:var(--soft)}
+.won{font-size:clamp(50px,15vw,120px);font-weight:850;letter-spacing:-.06em;line-height:1.1;margin-top:2px;white-space:nowrap}
+.won #won{font-variant-numeric:tabular-nums}
+.off{display:flex;align-items:center;gap:12px;margin-top:22px}
+.off del{font-size:clamp(24px,6.8vw,44px);font-weight:700;letter-spacing:-.045em;line-height:1.2;color:#9a9a9a;text-decoration-color:var(--red);text-decoration-thickness:.09em}
+.off b{padding:7px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:clamp(17px,4.8vw,24px);font-weight:800;line-height:1.2}
+.off b.wait{opacity:0;transform:scale(.4)}
+.off b.pop{animation:pop .5s cubic-bezier(.16,1,.3,1)}
+.won.hit{animation:hit .35s cubic-bezier(.16,1,.3,1);transform-origin:left center}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.22) rotate(-4deg)}100%{transform:none}}
+@keyframes hit{40%{transform:scale(1.06)}}
+.only{margin-top:20px;font-size:clamp(19px,5.2vw,24px);font-weight:750;color:var(--lime)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.won .vat{margin-left:10px;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--sub);white-space:nowrap}
+.here{margin-top:6px;font-size:16px}
+.flow{list-style:none;padding:0;margin-top:48px}
+.flow>li{position:relative;padding:0 0 34px 54px}
+.flow>li:before{content:attr(data-n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--dark);font-size:17px;font-weight:800;display:grid;place-items:center}
+.flow>li:not(:last-child):after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:#3a3a3a}
+.flow h3{font-size:clamp(20px,5.4vw,24px);font-weight:750}
+.flow p{margin-top:6px}
+
+.deal{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--line)}
+.deal li{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.5;color:#dcdcdc}
+.deal b{color:var(--ink);font-weight:750}
+
+/* 6-2 인사말 */
+.hi .w{display:grid;gap:clamp(30px,5vw,64px)}
+.hi img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:24px}
+.hi h2{font-size:clamp(27px,7.4vw,40px);line-height:1.34}
+.hi p{margin-top:24px;font-size:clamp(19px,5.2vw,22px);font-weight:600;line-height:1.6;letter-spacing:-.03em;color:#e6e6e6}
+.hi .role{margin:0 0 10px;font-size:clamp(17px,4.6vw,20px);color:var(--sub)}
+
+/* 7 신청 */
+.step{display:none;margin-top:36px}
+.step.on{display:block}
+.cnt{font-size:15px;font-weight:700;color:var(--sub)}
+.step h3{font-size:clamp(24px,6.6vw,32px);font-weight:800;margin:6px 0 22px;outline:0}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.apply h2{font-size:clamp(29px,7.9vw,52px)}
+.opts button{min-height:62px;padding:12px 20px;border:1.5px solid #6b6b6b;border-radius:14px;background:var(--soft);text-align:left;font-size:18px;font-weight:650;line-height:1.35;cursor:pointer}
+.opts.two button:last-child{grid-column:1/-1}
+.opts button:hover{border-color:var(--lime)}
+.opts button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+.back{margin-top:18px;min-height:48px;padding:0;border:0;background:none;color:var(--sub);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* 기획서: 밝은 종이 한 장. 맨 위 휴대폰에서 말할 문장이 자막처럼 한 번 넘어간다 */
+.plan{border-radius:20px;overflow:hidden;background:#f4f2ec;color:#161616}
+.plan>div{padding:24px clamp(18px,5vw,30px)}
+.plan>div+div{border-top:1px solid #d9d5c9}
+.plan .top{background:var(--lime)}
+.plan small{display:block;font-size:14px;font-weight:700;color:#5d5a52;margin-bottom:4px}
+.plan .top small{color:#2c3d08}
+.plan strong{display:block;font-size:clamp(23px,6.2vw,30px);line-height:1.35;letter-spacing:-.04em;font-weight:800}
+.plan p{color:#161616}
+.plan .stage{display:grid;justify-items:center;gap:14px;background:#e6e2d6}
+.ph9{position:relative;width:min(232px,70%);aspect-ratio:9/16;border:7px solid #161616;border-radius:30px;background:linear-gradient(#55524a,#23211d);overflow:hidden;color:#fff;text-align:center}
+.ph9 i{position:absolute;inset:18px 16px auto;font-style:normal;font-size:13px;line-height:1.45;color:#e3dfd3}
+.ph9 b{position:absolute;inset:auto 12px 17%;font-size:19px;line-height:1.38;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.ph9.t b{inset:50% 12px auto;translate:0 -50%;font-size:24px;color:var(--lime)}
+.ph9 u{position:absolute;inset:auto 14px 14px;height:4px;border-radius:9px;background:#ffffff40;overflow:hidden}
+.ph9 u:after{content:"";display:block;height:100%;width:100%;background:var(--lime);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s}
+.again{min-height:44px;padding:0 20px;border:1.5px solid #161616;border-radius:999px;background:none;font-size:15px;font-weight:700;cursor:pointer}
+.plan :focus-visible{outline-color:#161616}
+#pQbox strong{font-size:20px;margin-bottom:8px}
+.step>.btn,.f .btn{width:100%;margin-top:22px}
+.f{display:grid;gap:20px}
+.f label>span{display:block;font-weight:700;margin-bottom:8px}
+.f input:not([type=checkbox]){width:100%;height:58px;padding:0 18px;border:1.5px solid #6b6b6b;border-radius:14px;background:var(--soft);font-size:18px}
+.f input::placeholder{color:#8f8f8f}
+.f .ok{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.f .ok span{margin:0;font-weight:500;line-height:1.5}
+.f .ok input{flex:none;width:24px;height:24px;accent-color:var(--lime)}
+.etc{margin-top:20px}.etc label{display:block;font-weight:700;margin-bottom:8px}
+.etc input{width:100%;height:58px;padding:0 18px;border:1.5px solid #6b6b6b;border-radius:14px;background:var(--soft);font-size:18px}
+.etc .btn{width:100%;margin-top:12px}
+.cuts{list-style:none;padding:0;counter-reset:c}
+.cuts li{counter-increment:c;position:relative;padding:14px 0 14px 40px}
+.cuts li+li{border-top:1px solid #d9d5c9}
+.cuts li:before{content:counter(c);position:absolute;left:0;top:15px;width:26px;height:26px;border-radius:50%;background:#161616;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.cuts b{display:block;font-size:18px;line-height:1.45}
+.cuts span{display:block;margin-top:3px;font-size:16px;line-height:1.55;color:#5d5a52}
+.talk{margin-top:56px}
+.step .talk h3{margin-bottom:12px}
+.more{margin-bottom:40px;font-size:clamp(23px,6.2vw,30px);font-weight:800;line-height:1.4;letter-spacing:-.04em;color:var(--ink)}
+.more span{display:block;margin-bottom:10px;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--sub)}
+.nocall{margin-bottom:26px;font-size:18px;font-weight:650;color:var(--lime)}
+.hint{font-size:15px}
+.f details{font-size:14px;color:var(--sub);margin-top:-8px}
+.f summary{cursor:pointer;padding:6px 0}
+.f .btn{margin-top:4px}
+.err{color:#ff8f85;font-weight:650}
+.err:empty{display:none}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;line-height:1.8;color:var(--sub)}
+footer p+p{margin-top:16px}
+footer a{color:inherit}
+.yt{margin-bottom:40px;font-size:clamp(28px,7.6vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.28;color:var(--ink)}
+
+@media(min-width:700px){.why li{grid-template-columns:1fr 1.5fr;gap:clamp(32px,5vw,72px);align-items:center}.why li:nth-child(even){grid-template-columns:1.5fr 1fr}.why li:nth-child(even) .pic{order:1}}
+@media(min-width:900px){.rv{grid-template-columns:repeat(3,1fr);gap:24px}.rv figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:0;max-width:none}.rv .cap{display:grid;align-items:center}}
+@media(min-width:700px){.hi .w{grid-template-columns:1fr 1.1fr;align-items:center}.hi img{aspect-ratio:auto;min-height:100%}.hi .ph{align-self:stretch;position:relative}.hi .ph img{position:absolute;inset:0}}
+@media(min-width:960px){
+  h1{font-size:clamp(44px,4.2vw,58px)}h1 em{white-space:nowrap}
+  .hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .hero{min-height:100dvh;display:grid;align-items:center}
+  .hero .w{width:100%}
+  .scene{margin:0 0 0 auto}
+  .grid{grid-template-columns:1fr 1fr;gap:72px;margin-top:48px}
+  .see{width:auto;min-width:340px}
+  .price .w{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}.won{font-size:clamp(84px,9.2vw,120px)}.flow{margin-top:8px}
+  .apply .w{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}.apply h2{font-size:clamp(36px,3.9vw,46px)}.apply .step{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- 메타 픽셀: 병원 랜딩과 같은 픽셀(3961493720822898). 병원 광고 최적화와 섞이지 않게 맞춤 이벤트(ReelsView·ReelsPlan·ReelsLead)만 보낸다 -->
+<script>
+if (location.hostname === 'flowads.co.kr') {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'3961493720822898');
+fbq('init','3961493720822898');
+fbq('trackCustom','ReelsView');
+}
+</script>
+</head>
+<body>
+<main>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1>인스타그램,<br>열심히 했는데<br><em>매출은 그대로인가요?</em></h1>
+    <p class="lead">휴대폰으로 찍어만 주세요.<br>릴스 기획과 편집은 저희가 합니다.</p>
+  </div>
+  <div class="scene"><img class="sad" src="a/hero.png" alt="휴대폰을 보며 실망한 사장님 일러스트"><img class="ig" src="a/insta.png" alt="" width="224" height="224"><svg class="ray" viewBox="0 0 76 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M12 34 6 18M36 30V10M60 34 68 19"/></svg></div>
+</div></section>
+
+<section class="bump"><div class="w">
+  <p>“더 자주 올려 볼까?”</p>
+  <p>“편집을 더 배워 볼까?”</p>
+  <p>“유행하는 걸 따라 해 볼까?”</p>
+  <p class="end">그런데도 <em>매출</em>이<br>그대로였다면,</p>
+</div></section>
+
+<section class="why"><div class="w">
+  <h2><em>이유</em>는<br>따로 있습니다.</h2>
+  <ol>
+    <li><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 260"><rect x="62" y="28" width="112" height="176" rx="16" fill="#2a2a2a" stroke="#fff" stroke-width="3"/><path d="M107 70v34l29-17z" fill="#fff"/><rect x="226" y="28" width="112" height="176" rx="16" fill="#2a2a2a" stroke="#8f8f8f" stroke-width="3"/><path d="M271 70v34l29-17z" fill="#8f8f8f"/><rect x="78" y="134" width="80" height="52" rx="10" fill="#A9FF00"/><text x="118" y="168" font-size="23" text-anchor="middle" fill="#0e0e0e">이유</text><rect x="242" y="134" width="80" height="52" rx="10" fill="none" stroke="#8f8f8f" stroke-width="3" stroke-dasharray="7 6"/><text class="q" x="282" y="169" font-size="26" text-anchor="middle" fill="#8f8f8f">?</text><path d="M186 116h24m-9-9 9 9-9 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="118" y="236" font-size="21" text-anchor="middle" fill="#fff">잘 된 영상</text><text x="282" y="236" font-size="21" text-anchor="middle" fill="#b5b5b5">따라 한 영상</text></svg></div><div><h3>“벤치마킹 하면 잘 된다던데?”</h3><p>벤치마킹만으로 <em>잘 된 이유</em>까지 따라 할 수 없습니다.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 260"><text x="36" y="44" font-size="21" fill="#b5b5b5">보고 있는 사람</text><path class="drop" pathLength="1" d="M36 66C70 66 80 74 98 98S150 130 364 132" fill="none" stroke="#E5352B" stroke-width="6" stroke-linecap="round"/><rect x="36" y="156" width="58" height="22" rx="5" fill="#777"/><rect x="100" y="156" width="34" height="22" rx="5" fill="#5a5a5a"/><rect x="140" y="156" width="70" height="22" rx="5" fill="#3d3d3d"/><rect x="216" y="156" width="28" height="22" rx="5" fill="#777"/><rect x="250" y="156" width="62" height="22" rx="5" fill="#5a5a5a"/><rect x="318" y="156" width="44" height="22" rx="5" fill="#3d3d3d"/><rect x="36" y="186" width="30" height="22" rx="5" fill="#5a5a5a"/><rect x="72" y="186" width="66" height="22" rx="5" fill="#3d3d3d"/><rect x="144" y="186" width="40" height="22" rx="5" fill="#777"/><rect x="190" y="186" width="52" height="22" rx="5" fill="#5a5a5a"/><rect x="248" y="186" width="36" height="22" rx="5" fill="#3d3d3d"/><rect x="290" y="186" width="72" height="22" rx="5" fill="#777"/><rect x="36" y="216" width="74" height="22" rx="5" fill="#3d3d3d"/><rect x="116" y="216" width="26" height="22" rx="5" fill="#777"/><rect x="148" y="216" width="48" height="22" rx="5" fill="#5a5a5a"/><rect x="202" y="216" width="60" height="22" rx="5" fill="#3d3d3d"/><rect x="268" y="216" width="32" height="22" rx="5" fill="#777"/><rect x="306" y="216" width="56" height="22" rx="5" fill="#5a5a5a"/><path class="dot" d="M98 98V246" stroke="#fff" stroke-width="3"/><circle class="dot" cx="98" cy="98" r="8" fill="#fff"/></svg></div><div><h3>“편집에 신경 많이 썼는데”</h3><p>화려한 영상이 반드시 <em>좋은 영상</em>이라고 할 순 없습니다.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 260"><rect x="30" y="28" width="206" height="50" rx="18" fill="#383838"/><text x="50" y="60" font-size="21" fill="#a8a8a8">저희 실력은요…</text><rect x="30" y="90" width="236" height="50" rx="18" fill="#383838"/><text x="50" y="122" font-size="21" fill="#a8a8a8">저희 장비는요…</text><g class="say"><path d="M150 168h202a20 20 0 0 1 20 20v46l-18-12H150a20 20 0 0 1-20-20v-14a20 20 0 0 1 20-20z" fill="#A9FF00"/><text x="251" y="203" font-size="22" text-anchor="middle" fill="#0e0e0e">그래서 저는요?</text></g></svg></div><div><h3>“우리 실력 진짜 좋은데...”</h3><p>사람들은 여러분의 이야기가 궁금하지 않습니다.<br><em>고객이 궁금한 이야기</em>를 해주세요.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 260"><rect x="84" y="34" width="92" height="176" rx="12" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="7 6"/><rect class="fill" x="84" y="34" width="92" height="176" rx="12" fill="#e4e4e4"/><path class="ply" d="M118 104v36l30-18z" fill="#1c1c1c"/><rect x="224" y="34" width="92" height="176" rx="12" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="7 6"/><rect x="224" y="200" width="92" height="10" rx="5" fill="#A9FF00"/><text x="130" y="240" font-size="21" text-anchor="middle" fill="#fff">조회수</text><text x="270" y="240" font-size="21" text-anchor="middle" fill="#fff">문의</text></svg></div><div><h3>“조회수는 나오는데 왜 반응이 없을까..”</h3><p>관심 가진 고객을 그냥 흘려보내면 안 됩니다.<br><em>보고 나서 할 일</em>을 알려 주세요.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="cmp"><div class="w">
+  <h2>전문가가 만들면<br>‘<span class="blank" id="roll" role="img" aria-label="기획"><span class="reel"><span>기획</span></span></span>’이 다릅니다.</h2>
+  <div class="pick" id="pick" role="group" aria-label="업종 고르기"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">비교를 위해 직접 만든 예시 영상입니다.</p>
+  <a class="btn see" href="#apply" id="see">내 업종 기획서 무료로 보기</a>
+</div></section>
+
+<section><div class="w">
+  <h2 class="rvh">저희를 만난 분들이 보내주신<br><em>소중한 후기</em>입니다.</h2>
+  <div class="rv">
+    <figure><div class="cap"><img src="a/review1.png" alt="카톡 후기: 오늘 인스타 신환 8명이 왔습니다! 전부 릴스 보고 왔나봐요. 인하우스에서 할 땐 그렇게 어렵던 게 대표님 만나고는 바로 되네요. 감사합니다" width="1420" height="1280" loading="lazy"></div><figcaption>인스타그램 신환<br>0명 → 하루 8명<small>업종 : 피부미용</small></figcaption></figure>
+    <figure><div class="cap"><img src="a/review2.png" alt="카톡 후기: 저희 대표님도 요즘 DB 질이 좋아진 것 같다고 하세요. 이번 분기 매출도 그렇고 흐름이 좋습니다" width="1396" height="1160" loading="lazy"></div><figcaption>분기 매출<br>초과 달성<small>업종 : B2B 서비스</small></figcaption></figure>
+    <figure><div class="cap"><img src="a/review3.png" alt="카톡 후기: 5월은 어차피 마감이긴 한데 문의가 많기도 하고, 여유가 좀 돼서 추가로 예약 잡으려고요. 모두 대표님 덕분입니다" width="1312" height="1280" loading="lazy"></div><figcaption>5월 예약<br>조기 마감 + @<small>업종 : 인테리어</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="price"><div class="w">
+  <div>
+    <h2>한 달 8편</h2>
+    <p class="off"><del>110만 원</del><b id="off">20% 할인</b></p>
+    <div class="won"><span class="sr">88만 원</span><span aria-hidden="true"><span id="won">88</span>만 원</span><small class="vat">(VAT 포함)</small></div>
+    <p class="only">이번 달 3분에게만 20% 할인</p>
+    <p class="here">본 이벤트는 이 페이지에서만 적용 가능합니다.</p>
+    <ul class="deal">
+      <li><b>계약</b><span>한 달 단위, 약정은 없습니다.</span></li>
+      <li><b>완성</b><span>찍은 영상을 보내 주시면 7일&nbsp;안에 드립니다.</span></li>
+      <li><b>수정</b><span>한 편에 한 번 해 드립니다.</span></li>
+      <li><b>환불</b><span>결제 후 첫 기획서를 받기 전이면 전액, 그 뒤에는 완성본을 받지 않은 편수만큼 돌려 드립니다.</span></li>
+    </ul>
+  </div>
+  <div>
+    <ol class="flow">
+      <li data-n="1"><h3>기획서를 보내 드립니다</h3></li>
+      <li data-n="2"><h3>가이드대로 찍어 보내 주세요</h3><p>기획서에 맞게 촬영 가이드를 보내 드립니다.</p></li>
+      <li data-n="3"><h3>편집은 저희가 합니다</h3><p>더 이상 편집하느라 시간 쓰지 마세요.</p></li>
+      <li data-n="4"><h3>그대로 올리시면 끝!</h3><p>완성본 영상&nbsp;/ 함께 올릴 글&nbsp;/ 해시태그&nbsp;/ 고정댓글까지</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="hi"><div class="w">
+  <div class="ph"><img src="a/ceo.jpg" alt="플로우애즈 대표 이민재" width="1100" height="1100" loading="lazy"></div>
+  <div>
+    <p class="role">7년차 콘텐츠 마케팅 에이전시 대표</p>
+    <h2>안녕하세요.<br>플로우애즈 이민재입니다.</h2>
+    <p>영상을 기획할 때 제가 가장 먼저 생각하는 건<br>화려한 편집이나 조회수가 아닙니다.</p>
+    <p><em>이 영상을 보는 사람이<br>해결하고 싶은 욕구는 무엇인가?</em></p>
+    <p>이 질문이 기획의 시작이고,<br>제가 7년 동안 회사를 운영해 올 수 있었던 비결입니다.</p>
+  </div>
+</div></section>
+
+<section class="apply" id="apply"><div class="w">
+  <h2>1분이면 충분합니다.<br><em>무료 기획서 확인하기</em></h2>
+  <div id="steps">
+    <div class="step on" data-q="biz"><p class="cnt">1 / 5</p><h3 tabindex="-1">어떤 일을 하세요?</h3><div class="opts two"></div>
+      <form class="etc" id="etc" hidden><label for="etcI">어떤 업종인지 적어 주세요.</label><input id="etcI" maxlength="20" placeholder="예) 꽃집" autocomplete="off"><button class="btn" type="submit">다음</button></form></div>
+    <div class="step" data-q="now"><p class="cnt">2 / 5</p><h3 tabindex="-1">지금 인스타는 어떻게 하고 계세요?</h3><div class="opts"></div></div>
+    <div class="step" data-q="goal"><p class="cnt">3 / 5</p><h3 tabindex="-1">릴스로 가장 바라는 건 뭔가요?</h3><div class="opts"></div></div>
+    <div class="step" id="askStep"><p class="cnt">4 / 5</p><h3 tabindex="-1">고객이 가장 자주 묻는 말은 뭔가요?</h3>
+      <form class="etc" id="ask"><label for="askI">들으신 말 그대로 적어 주세요.</label><input id="askI" maxlength="40" placeholder="예) 주차되나요?" autocomplete="off"><button class="btn" type="submit">다음</button></form>
+      <button class="back" type="button" id="skip">지금은 생각이 안 나요</button></div>
+    <div class="step" data-q="shoot"><p class="cnt">5 / 5</p><h3 tabindex="-1">휴대폰으로 직접 찍으실 수 있나요?</h3><div class="opts"></div></div>
+
+    <div class="step" id="result">
+      <p class="cnt" id="pB"></p><h3 tabindex="-1">이런 영상은 어떠세요?</h3>
+      <div class="plan">
+        <div class="top"><small>제목</small><strong id="pT"></strong></div>
+        <div class="stage"><div class="ph9 t" id="ph" aria-hidden="true"><i></i><b></b><u></u></div><button class="again" type="button" id="again">영상 흐름 다시 보기</button></div>
+        <div><small>이런 분이 봅니다</small><p id="pW"></p></div>
+        <div><small>이렇게 말하세요</small><ol class="cuts" id="pC"></ol></div>
+        <div><small>찍는 법</small><p id="pH"></p></div>
+        <div><small>올릴 글</small><p id="pP"></p></div>
+        <div><small>고정댓글</small><p id="pR"></p></div>
+        <div><small>올릴 때</small><p id="pN"></p></div>
+        <div id="pQbox"><small>두 번째 영상 (적어 주신 질문으로)</small><strong id="pQ"></strong><p id="pQ1"></p></div>
+      </div>
+      <form class="talk" id="form" novalidate>
+        <p class="more" id="pM"></p>
+        <h3>여러분 업종과 계정에 맞춰<br>자세히 상담해 드립니다.</h3>
+        <p class="nocall">모든 상담은 카톡으로 진행되며,<br>영업 전화는 절대 걸지 않습니다.</p>
+        <div class="f">
+          <label><span>상호</span><input name="biz_name" autocomplete="organization" maxlength="60" required></label>
+          <label><span>담당자 성함</span><input name="person" autocomplete="name" maxlength="30" required></label>
+          <label><span>인스타 주소 (없으면 비워 두세요)</span><input name="insta" maxlength="200" autocapitalize="none" placeholder="@아이디"></label>
+          <label class="ok"><input type="checkbox" name="agree" value="Y" required><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+          <details><summary>자세히 보기</summary>수집 항목: 업종, 상호, 담당자 성함, 인스타 주소, 설문 답변<br>이용 목적: 카톡 상담<br>보유 기간: 상담이 끝날 때까지<br>동의하지 않으실 수 있으며, 이 경우 상담을 받으실 수 없습니다.</details>
+          <p class="err" role="alert" id="err"></p>
+          <p class="hint">카톡이 열리면 상호와 성함을 보내 주세요.<br>버튼을 누르면 보낼 말이 복사되니 붙여 넣으셔도 됩니다.</p>
+          <button class="btn" type="submit">카톡으로 상담받기</button>
+        </div>
+      </form>
+    </div>
+    <button class="back" type="button" id="back" hidden>이전으로</button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p class="yt">유튜브 대행은<br>별도로 문의 주세요.</p>
+  <p>플로우애즈 · 대표 이민재 · 사업자등록번호 211-11-20640<br>경기도 하남시 미사강변서로 22, 9층 906호(풍산동, 에코큐브 지식산업센터)<br>문의 <a href="mailto:flowads.official@gmail.com">flowads.official@gmail.com</a></p>
+</div></footer>
+
+<script>
+// ── 공개 전에 채울 두 칸 ──────────────────────────────
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQ9SoYwS_LUYIzrmIUOVgD-FjKkQBLZoAHfYU-VICMIvWN1K4fjQpzcxhtDfQjfPZe/exec';   // 릴스 전용 신청 시트(앱스스크립트 /exec). 플로 채널 시트 주소를 넣지 않는다
+const KAKAO_URL = 'https://pf.kakao.com/_xgVxlDX/chat';  // 카카오톡 비즈니스 채널 대화 주소(https://pf.kakao.com/…/chat)
+// ────────────────────────────────────────────────────
+const LOCAL = ['localhost','127.0.0.1'].includes(location.hostname);
+const DIR = 'a/', EN = {'인테리어': 'interior', '치과': 'dental', '학원': 'academy', '변호사': 'lawyer', '미용실': 'hair', '피부과': 'skin'};
+const $ = s => document.querySelector(s);
+const px = n => { if (window.fbq) fbq('trackCustom', n); };
+
+const vid = (n,k) => `<video src="${DIR}${EN[n]}_${k=='전'?'before':'after'}.mp4" poster="${DIR}${EN[n]}_${k=='전'?'before':'after'}.jpg" muted loop playsinline preload="none" aria-label="${n} ${k=='전'?'기획이 없는':'기획한'} 릴스 예시"></video>`;
+const AR = '<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span>';
+const BIZ = ['인테리어','치과','학원','변호사','미용실','피부과'];
+$('#pick').insertAdjacentHTML('beforeend', [...BIZ,'기타'].map(n => `<button type="button" aria-pressed="false">${n}</button>`).join(''));
+$('#grid').innerHTML = BIZ.map(n => `<div class="it" data-play data-n="${n}"><div class="pair"><div class="l"><h3>업종 : ${n}</h3><div class="v">${vid(n,'전')}${AR}</div><p>기획이 없는 릴스</p></div><div>${vid(n,'후')}<p>전문가가 기획부터<br>편집까지 진행한 릴스</p></div></div></div>`).join('');
+
+// 보이는 영상만 재생한다
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.querySelectorAll('video').forEach(v => e.isIntersecting ? v.play().catch(()=>{}) : v.pause())), {threshold:.2});
+  document.querySelectorAll('[data-play]').forEach(x => io.observe(x));
+}
+// 빈칸: 제목이 보이면 단어가 촤르르 돌다가 「기획」에서 멈춘다(한 번만)
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const reel = $('#roll .reel'), W = ['편집','촬영','장비','자막','음악','감각'];
+  reel.insertAdjacentHTML('afterbegin', '<span></span>' + [...W,...W,...W].map(w => `<span>${w}</span>`).join(''));
+  const N = reel.children.length - 1, rio = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; rio.disconnect();
+    reel.animate([{transform:'none'},{transform:`translateY(${-100*N/(N+1)}%)`}], {duration:2400,delay:350,easing:'cubic-bezier(.2,.7,.15,1)',fill:'forwards'});
+  }, {threshold:1});
+  rio.observe($('#roll').closest('h2'));
+}
+// 가격: 화면에 들어오면 110 → 88로 한 번만 내려온다
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const n = $('#won'), off = $('#off'); off.classList.add('wait'); n.textContent = 110;
+  const pio = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; pio.disconnect();
+    const t0 = performance.now() + 250, D = 1100;
+    requestAnimationFrame(function f(t) {
+      const p = Math.min(1, Math.max(0, (t-t0)/D));
+      n.textContent = Math.round(110 - 22*(1-(1-p)**2.2));
+      if (p<1) return requestAnimationFrame(f);
+      n.closest('.won').classList.add('hit'); off.classList.remove('wait'); off.classList.add('pop');
+    });
+  }, {threshold:1});
+  pio.observe(n.closest('.won'));
+}
+
+// 질문과 기획서. cuts = 말할 문장 또는 [말할 문장, 찍을 장면]. 장면이 없으면 카메라를 보고 말한다
+// nf = 얼굴 없이 찍을 때 그 자리에 차례로 들어갈 장면
+const Q = {
+  biz: [...BIZ, '음식점', '카페', '필라테스', '네일', '기타'],
+  now: ['꾸준히 올리는데 문의가 없어요','올리다가 멈췄어요','사진만 올리고 있어요','아직 안 하고 있어요'],
+  goal: ['더 많은 사람에게 알리고 싶어요','문의나 예약을 받고 싶어요','믿고 찾아오게 하고 싶어요'],
+  shoot: ['네, 찍을 수 있어요','얼굴만 안 나오면 괜찮아요','직접 찍기는 어려워요'],
+};
+// 바라는 것에 따라 마지막 말이 달라진다. 업종에 keep이 있으면 「믿고 찾아오게」일 때 그 말을 쓴다
+const END = {
+  [Q.goal[0]]: '주변에 같은 고민 하는 분 있으면 이 영상 보내 주세요.',
+  [Q.goal[1]]: '궁금한 거 있으면 프로필 링크로 편하게 물어보세요.',
+  [Q.goal[2]]: '팔로우해 두시면 이런 얘기 계속 올려 드릴게요.',
+};
+const NOW = {
+  [Q.now[0]]: '이 영상은 프로필 맨 위에 고정해 두세요. 계정에 처음 들어온 사람이 제일 먼저 보게 됩니다.',
+  [Q.now[1]]: '오랜만이라고 인사 영상부터 찍지 않으셔도 됩니다. 바로 이 영상부터 올리세요.',
+  [Q.now[2]]: '사진은 지금처럼 올리시고, 일주일에 한 번만 이런 영상으로 바꿔 보세요.',
+  [Q.now[3]]: '계정 소개에는 업종과 동네를 적고, 카톡이나 예약 링크를 하나 걸어 두세요. 그다음 이 영상을 첫 게시물로 올리세요.',
+};
+const PLAN = {
+  '인테리어': { t:'견적이 500만 원 차이 나면, 싼 데로 하실 거예요?', keep:'저장해 두셨다가 견적서 받으시면 꺼내 보세요.', w:'견적서를 두세 장 받아 놓고 못 고르고 있는 분',
+    cuts:['같은 집인데 견적이 500만 원 차이 나요. 그러면 싼 데로 하실 거예요?',['잠깐만요. 견적서에서 “별도”라고 적힌 줄부터 찾아보세요.','견적서를 펼쳐 놓고 “별도”라는 글자를 손가락으로 짚습니다.'],['철거비 별도, 폐기물 별도. 이러면 나중에 돈이 더 들어가거든요.','“별도” 줄에 하나씩 동그라미를 칩니다.'],'다 더해 보면 싼 줄 알았던 데가 더 비쌀 수도 있어요. 저희는 철거비, 폐기물비까지 다 넣어서 적어 드려요.'],
+    nf:['견적서 두 장을 나란히 놓고 총액을 번갈아 짚습니다.','계산기로 금액을 더합니다.','견적서를 덮고 그 위에 펜을 내려놓습니다.'],
+    h:'사무실 책상이면 충분합니다. 견적서는 이름과 주소를 지운 것으로 두 장 준비해 주세요. 마지막 말은 실제로 그렇게 하실 때만 쓰세요.',
+    p:'견적서 받으셨으면 총액 보기 전에 “별도”부터 찾아보세요.', r:'견적서 보다가 모르는 말이 있으면 댓글로 적어 주세요. 무슨 뜻인지 알려 드릴게요.' },
+  '치과': { t:'치과 오랜만에 가면 혼날까 봐 걱정되시죠?', w:'몇 년째 치과를 미루고 있는 분',
+    cuts:['치과 너무 오랜만이라 혼날까 봐 못 오시는 분들 계시죠?','앉자마자 “저 혼나겠죠?” 하고 물어보시는 분도 계세요.','안 혼냅니다. 오신 것만 해도 잘하신 거예요.',['첫날은 사진부터 찍고, 어디가 급한지 같이 볼게요. 치료는 설명 듣고 정하셔도 됩니다.','모니터에 엑스레이 화면을 띄우고 손으로 가리킵니다.'],'무서우시면 접수할 때 무섭다고 꼭 말씀해 주세요.'],
+    nf:['비어 있는 진료 의자를 천천히 찍습니다.','의자에 앉은 직원의 손을 가까이 찍습니다.','진료 장갑을 벗어 내려놓습니다.','접수대를 문 쪽에서 들어오며 찍습니다.','치과 문이 열리는 모습을 찍습니다.'],
+    h:'진료 끝난 저녁에 진료실에서, 가운 입은 채로 환자분께 말하듯 찍으시면 됩니다. 엑스레이는 환자 이름이 안 보이게 해 주세요.',
+    p:'오랜만에 오셔도 괜찮습니다. 몇 년 만이라고 하셔도 안 혼내요.', r:'치과에서 제일 무서운 게 뭐예요? 소리인지 주사인지 댓글로 알려 주세요.' },
+  '학원': { t:'학원 상담 가시면 이거 하나는 꼭 물어보세요', keep:'저장해 두셨다가 상담 가시기 전에 한 번 더 보세요.', w:'아이 학원을 옮길지 고민하는 학부모',
+    cuts:['아이 학원 옮길까 고민 중이시면, 상담 가서 이거 하나는 꼭 물어보세요.','“숙제 안 해 오면 어떻게 하세요?”',['진도나 교재는 어디든 설명을 잘해 줘요. 그런데 이 질문에는 학원마다 답이 다르거든요.','책상 위에 교재를 쌓아 놓고 손으로 넘깁니다.'],['저희는 그날 남아서 다 하고 갑니다. 늦어지면 어머님께 먼저 연락드리고요.','수업이 끝난 강의실에서 책상 하나만 불이 켜진 모습을 찍습니다.'],'다른 학원 가시더라도 이건 꼭 물어보고 정하세요.'],
+    nf:['상담실의 빈 의자 두 개를 찍습니다.','비어 있는 숙제 공책을 펼칩니다.','상담실 문을 여는 손을 찍습니다.','학원 간판을 찍습니다.'],
+    h:'상담실에 앉아서 학부모님께 말하듯 찍으시면 됩니다. 네 번째 말은 원장님 학원에서 실제로 하시는 방법으로 바꿔 주세요.',
+    p:'학원 상담 가시기 전에 이 질문 하나만 적어 가세요.', r:'상담 때 물어보길 잘했다 싶은 질문이 있으면 댓글로 나눠 주세요.' },
+  '변호사': { t:'변호사 상담 30분, 처음부터 설명하지 마세요', keep:'저장해 두셨다가 오시기 전에 한 번 더 보세요.', w:'상담을 예약해 놓고 무슨 말을 할지 걱정인 분',
+    cuts:['변호사 상담 오시면 처음부터 다 설명하지 마세요.','그 사람을 어떻게 알게 됐는지부터 말씀하시다가 30분이 그냥 지나가거든요.','제일 먼저 원하는 걸 한 문장으로 말씀해 주세요. “빌려준 돈을 돌려받고 싶어요” 이렇게요.',['그리고 무슨 일이 언제 있었는지, 날짜만 종이 한 장에 적어 오세요.','날짜 세 줄을 적은 종이를 책상에 놓습니다.'],'그러면 남은 시간에는 앞으로 어떻게 할지만 얘기하면 돼요.'],
+    nf:['책상 위 시계를 가까이 찍습니다.','상담 책상에 놓인 수첩을 넘깁니다.','수첩에 한 문장을 적습니다.','종이를 보며 펜으로 밑줄을 긋습니다.','상담실 문을 엽니다.'],
+    h:'상담 책상에 앉아서 찍으시면 됩니다. 종이에 적는 내용은 실제 사건 말고 새로 만들어 주세요.',
+    p:'상담 가시기 전에 두 가지만 준비하세요. 원하는 것 한 문장, 날짜 적은 종이 한 장.', r:'상담 때 뭘 가져가야 하는지 궁금하시면 댓글로 물어보세요. 사건 내용은 적지 말아 주세요.' },
+  '미용실': { t:'“이 사진대로 해 주세요” 하시기 전에', keep:'저장해 두셨다가 오시기 전에 한 번 더 보세요.', w:'저장해 둔 머리 사진이 있는데 나한테 어울릴지 모르겠는 분',
+    cuts:[['“이 사진대로 해 주세요” 하시잖아요.','휴대폰에 머리 사진을 띄워 보여 줍니다.'],'그럼 저는 이것부터 여쭤봐요. “아침에 머리 만지는 데 몇 분 쓰세요?”',['사진 속 머리는 드라이까지 다 끝낸 머리거든요. 자고 일어나면 저렇게 안 돼요.','드라이기로 머리 끝을 마는 모습을 찍습니다.'],'아침에 5분도 없으시면, 말리기만 해도 모양이 나오게 잘라 드려요.','사진 보여 주실 때 아침에 몇 분 쓰시는지도 같이 말씀해 주세요.'],
+    nf:['빗과 가위를 정리하는 손을 찍습니다.','연습용 가발을 손으로 말립니다.','거울 앞 빈 의자를 찍습니다.','미용실 문을 엽니다.'],
+    h:'거울 앞에 휴대폰을 세워 두고, 고객과 얘기하듯 찍으시면 됩니다. 사진은 직접 하신 머리 사진을 쓰세요.',
+    p:'예약하시기 전에 아침에 머리 만지는 시간부터 한번 재 보세요.', r:'아침에 머리 만지는 데 몇 분 쓰세요? 머리 길이랑 같이 댓글로 남겨 주시면 손 덜 가는 머리로 알려 드릴게요.' },
+  '피부과': { t:'꼭 피부과 가는 날만 피부가 멀쩡하죠?', keep:'저장해 두셨다가 오시기 전에 한 번 더 보세요.', w:'피부가 좋았다 나빴다 해서 병원 갈 때를 못 잡는 분',
+    cuts:['며칠 내내 뒤집어졌다가, 꼭 피부과 오는 날만 멀쩡하신 분들 계시죠?','그러면 저희도 말씀만 듣고 짐작해야 되거든요.',['그래서 제일 심한 날 사진을 찍어 두세요. 밝은 데서 가까이 한 장, 멀리서 한 장.','창가에서 팔 안쪽을 휴대폰으로 가까이, 멀리 한 번씩 찍습니다.'],['요즘 바르는 것도 같이 찍어 오시면 더 좋고요.','화장품과 연고를 한 줄로 놓고 휴대폰으로 찍습니다.'],'오셔서 그 사진부터 보여 주세요.'],
+    nf:['진료실의 빈 의자를 찍습니다.','책상 위 진료 도구를 정리합니다.','휴대폰 사진첩을 넘기는 손을 찍습니다.','병원 문을 들어오며 찍습니다.'],
+    h:'진료실 책상에 앉아서 가운 입은 채로 찍으시면 됩니다. 환자분 사진은 쓰지 마시고, 화장품은 상표가 안 보이게 돌려 주세요.',
+    p:'오늘 피부가 안 좋으시면 일단 사진부터 찍어 두세요. 진료 때 도움이 됩니다.', r:'사진은 댓글 말고 진료 때 직접 보여 주세요. 궁금한 건 편하게 남겨 주시고요.' },
+  '카페': { t:'저희 카페 처음이시면 이거 드세요', w:'카페는 정했는데 뭘 시킬지 못 고르는 분',
+    cuts:['저희 카페 처음 오시면 이거 드세요.',['제일 많이 나가는 거예요. 오시는 분들이 이것만 드시고 가시기도 해요.','그 메뉴를 만들어 잔에 담는 모습을 찍습니다.'],['단 거 안 좋아하시면 이걸로 드시고요. 이건 하나도 안 달아요.','두 번째 메뉴를 옆에 나란히 놓습니다.'],['자리는 창가가 제일 좋아요. 콘센트도 여기 있어요.','창가 자리와 콘센트를 차례로 찍습니다.'],'뭐 드실지 모르겠으면 “처음 왔어요” 하고 말씀해 주세요.'],
+    nf:['메뉴판을 손가락으로 훑습니다.','주문받는 자리를 찍습니다.','카페 문을 엽니다.'],
+    h:'주문받는 자리에서 처음 온 분께 말하듯 찍으시면 됩니다. 메뉴와 자리는 사장님 카페에 맞게 바꿔 주세요.',
+    p:'처음 오시는 분들 고르기 편하시라고 두 가지만 골라 봤어요.', r:'드셔 보신 것 중에 제일 맛있었던 거 댓글로 알려 주세요.' },
+  '음식점': { t:'“혼자 가도 돼요?” 네, 됩니다', w:'가 보고 싶은데 혼자라서 망설이는 분',
+    cuts:['“혼자 가도 돼요?” 하고 전화로 물어보시는 분들이 계세요.',['네, 됩니다. 혼자 오시면 이 자리에 앉으세요.','혼자 앉기 좋은 자리를 손으로 가리킵니다.'],['메뉴는 이걸로 드세요. 혼자 드시기에 양이 딱 맞아요.','그 메뉴를 자리에 내려놓습니다.'],'붐비는 시간만 피하시면 더 편하고요. 저희는 두 시 넘으면 한가해요.','눈치 보지 말고 천천히 드시고 가세요.'],
+    nf:['가게 전화기나 문 앞을 찍습니다.','한가한 시간의 가게 안을 찍습니다.','빈 자리에 물컵을 놓습니다.','가게 간판을 찍습니다.'],
+    h:'가게가 한가한 시간에 찍으시면 됩니다. 자리와 메뉴, 한가한 시간은 사장님 가게에 맞게 바꿔 주세요.',
+    p:'혼자 오셔도 됩니다. 앉으실 자리랑 메뉴까지 미리 골라 놨어요.', r:'혼자 드실 때 제일 신경 쓰이는 게 뭐예요? 댓글로 알려 주세요.' },
+  '필라테스': { t:'몸이 뻣뻣한데 필라테스 해도 돼요?', w:'등록하고 싶은데 나만 못 따라갈까 봐 걱정인 분',
+    cuts:['“저 진짜 뻣뻣한데 괜찮을까요?” 상담 오신 분들이 꼭 하시는 말씀이에요.',['허리 숙였을 때 손이 무릎까지만 내려가도 괜찮아요.','허리를 숙여 손이 무릎쯤에서 멈추는 모습을 옆에서 찍습니다.'],['첫날은 어려운 동작 안 하거든요. 누워서 숨 쉬는 것부터 해요.','기구에 누워 배에 손을 올린 모습을 찍습니다.'],'유연해지고 나서 오시려고 하면 계속 못 오세요.','뻣뻣한 그대로 오시면 됩니다.'],
+    nf:['비어 있는 스튜디오를 천천히 찍습니다.','벽에 걸린 소도구를 찍습니다.','매트를 펼치는 손을 찍습니다.','스튜디오 문을 엽니다.'],
+    h:'수업 없는 시간에 스튜디오에서 찍으시면 됩니다. 동작은 강사님이 일부러 덜 내려가게 보여 주세요.',
+    p:'몸이 뻣뻣해서 미루고 계셨으면, 첫날 뭘 하는지부터 보세요.', r:'허리 숙이면 손이 어디까지 내려가세요? 댓글로 알려 주세요.' },
+  '네일': { t:'손톱 뜯는 버릇 있으면, 처음부터 길게 붙이지 마세요', w:'손톱을 물어뜯어서 네일을 해도 될지 모르겠는 분',
+    cuts:['손톱 물어뜯는 버릇 있으시면, 처음부터 길게 붙이지 마세요.','길면 신경 쓰여서 나도 모르게 또 뜯게 되거든요.',['첫날은 짧은 그대로 다듬고, 한 가지 색만 발라 드려요.','짧은 손톱을 다듬고 색을 바르는 모습을 찍습니다.'],['조금 자라면 그때 하고 싶은 모양으로 하시면 돼요.','모양이 다른 손톱 견본을 손으로 넘깁니다.']],
+    nf:['주먹을 쥐어 손톱을 가린 손을 찍습니다.','긴 손톱 견본을 손끝으로 만집니다.','다 바른 손을 펴서 보여 줍니다.'],
+    h:'작업대에 앉아서 고객과 얘기하듯 찍으시면 됩니다. 짧은 손톱은 직원분 손이나 허락받은 고객 손을 쓰세요. 순서는 원장님이 하시는 방법에 맞게 바꿔 주세요.',
+    p:'손톱이 짧아도 괜찮습니다. 예약하실 때 짧다고만 말씀해 주세요.', r:'손톱 언제 제일 많이 뜯으세요? 댓글로 알려 주세요.' },
+};
+const ETC_NF = ['전화기나 문의 화면을 찍습니다.','일하는 손을 가까이 찍습니다.','평소 쓰는 도구를 찍습니다.','일하는 자리를 멀리서 찍습니다.','문을 열고 들어오는 모습을 찍습니다.'];
+// 기타: 적어 준 질문이 있으면 그 질문이 그대로 영상이 된다
+const etcPlan = (n,q) => q ? { t:`“${q}” 매일 받는 질문이에요`, w:`${n}에 관심은 있는데 이게 궁금해서 아직 연락을 못 한 분`,
+    cuts:[`“${q}” 이 질문을 정말 많이 받아요.`,'답부터 말씀드릴게요. [여기에 답을 한 문장으로]','그런데 이럴 때는 조금 달라요. [답이 달라지는 경우 하나]',['그래서 저희는 이렇게 해 드려요. [실제로 해 주시는 것 하나]','그 일을 하는 모습을 그대로 찍습니다.']], nf:ETC_NF,
+    h:'평소 일하시는 자리에서 찍으시면 됩니다. [ ] 안은 고객에게 늘 하시던 대답을 그대로 넣어 주세요.',
+    p:`“${q}” 많이들 물어보셔서 한 번에 말씀드려요.`, r:'더 궁금한 게 있으면 댓글로 남겨 주세요. 하나씩 답해 드릴게요.' }
+  : { t:'가격만 물어보셔도 괜찮아요', w:`${n}에 관심은 있는데 물어봤다가 부담될까 봐 연락을 못 한 분`,
+    cuts:['“가격만 여쭤봐도 돼요?” 하고 미안해하시는 분들이 계세요.','괜찮아요. 그냥 물어보세요.',['저희는 이 정도부터 시작해요. [시작 가격]','가격표를 손으로 짚습니다.'],'가격이 달라지는 건 이것 때문이에요. [이유 하나]','듣고 안 하셔도 괜찮아요.'], nf:ETC_NF,
+    h:'평소 일하시는 자리에서 찍으시면 됩니다. [ ] 안은 실제 가격과 이유로 채워 주세요.',
+    p:'가격이 궁금하셨던 분들, 미리 말씀드릴게요.', r:'가격 말고 또 궁금한 게 있으면 댓글로 남겨 주세요.' };
+
+const ans = {}, steps = [...document.querySelectorAll('.step')];
+let cur = 0;
+function go(i, focus=true) {
+  cur = i; steps.forEach((s,j) => s.classList.toggle('on', j===i));
+  $('#back').hidden = i===0; $('#back').textContent = steps[i].id==='result' ? '답변 다시 고르기' : '이전으로';
+  $('.yt').hidden = i>0 && steps[i].id!=='result'; // 질문에 답하는 동안만 숨긴다
+  if (focus) { steps[i].querySelector('h3').focus({preventScroll:true}); const t = steps[i].getBoundingClientRect().top; if (t<0 || t>innerHeight*.5) scrollTo({top:scrollY+t-90}); }
+}
+function show() {
+  const etc = ans.biz==='기타', p = etc ? etcPlan(ans.etc, ans.ask) : PLAN[ans.biz], face = ans.shoot===Q.shoot[0];
+  $('#pB').textContent = (etc ? ans.etc : ans.biz) + ' 릴스 기획서';
+  $('#pT').textContent = p.t; $('#pW').textContent = p.w; $('#pP').textContent = p.p; $('#pR').textContent = p.r;
+  $('#pH').textContent = face ? p.h : (ans.shoot===Q.shoot[2] ? '직원분이 손과 공간만 찍어 주셔도 됩니다. ' : '') + '얼굴은 안 나옵니다. 장면을 먼저 찍고, 말은 휴대폰에 대고 따로 녹음해 주세요. ' + p.h.replace(/^.*?[.] /,'') + (ans.shoot===Q.shoot[2] ? ' 그래도 어려우시면 상담 때 말씀해 주세요.' : '');
+  $('#pN').textContent = NOW[ans.now];
+  $('#pQbox').hidden = etc || !ans.ask; if (ans.ask) { const z = etcPlan('', ans.ask); $('#pQ').textContent = z.t; $('#pQ1').textContent = `이렇게 시작하세요. “${z.cuts[1].replace(/ \[.*/,'')}” 바로 답을 말하고, 이유는 그다음에 붙이시면 됩니다.`; }
+  $('#pM').innerHTML = ans.shoot===Q.shoot[2] ? '이런 기획을 한 달에 8편 만들어 드립니다.' : '<span>이런 기획에 편집까지, 한 달에 8편.</span>찍는 것만 하세요.<br>나머지는 저희가 책임지겠습니다.';
+  const nf = [...p.nf];
+  $('#pC').replaceChildren(...[...p.cuts, ans.goal===Q.goal[2] && p.keep || END[ans.goal]].map(c => { const [a,b] = [].concat(c), li = document.createElement('li'), x = document.createElement('b'), y = document.createElement('span'); x.textContent = a; y.textContent = b || (face ? '카메라를 보고 말합니다.' : nf.shift()); li.append(x,y); return li; }));
+  play();
+}
+// 휴대폰 화면: 제목 → 말할 문장을 차례로 한 번 보여 주고 제목에서 멈춘다
+let tm, seen = false;
+function play() {
+  clearTimeout(tm); seen = false; pho.disconnect(); frame(0); pho.observe($('#ph'));
+}
+function frame(i) {
+  const li = [...$('#pC').children], c = li[i-1], ph = $('#ph');
+  ph.classList.toggle('t', !c); ph.style.setProperty('--p', i/li.length);
+  ph.querySelector('b').textContent = c ? c.children[0].textContent : $('#pT').textContent;
+  ph.querySelector('i').textContent = c ? c.children[1].textContent : '';
+  return li.length;
+}
+function run(i) {
+  const n = frame(i);
+  if (i<=n) tm = setTimeout(() => i<n ? run(i+1) : frame(0), i ? 1300 + $('#ph b').textContent.length*55 : 1500);
+}
+const pho = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) { if (seen) { clearTimeout(tm); frame(0); } return; }
+  if (seen || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  seen = true; run(0);
+}, {threshold:.6});
+$('#again').onclick = () => { clearTimeout(tm); seen = true; run(1); };
+const mark = (box,t) => box.querySelectorAll('button[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', x.textContent===t));
+steps.forEach((s,i) => {
+  if (!s.dataset.q) return;
+  const k = s.dataset.q, box = s.querySelector('.opts');
+  Q[k].forEach(t => {
+    const b = document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-pressed','false');
+    b.onclick = () => {
+      ans[k] = t; mark(box,t);
+      if (k==='biz') { $('#etc').hidden = t!=='기타'; if (t==='기타') return $('#etcI').focus(); }
+      if (k==='shoot') { show(); px('ReelsPlan'); }
+      go(i+1);
+    };
+    box.append(b);
+  });
+});
+$('#etc').onsubmit = e => { e.preventDefault(); ans.etc = $('#etcI').value.trim(); if (ans.etc) go(1); else $('#etcI').focus(); };
+$('#ask').onsubmit = e => { e.preventDefault(); ans.ask = $('#askI').value.trim().replace(/["“”]/g,''); if (ans.ask) go(4); else $('#askI').focus(); };
+$('#skip').onclick = () => { ans.ask = $('#askI').value = ''; go(4); };
+$('#back').onclick = () => go(steps[cur].id==='result' ? 0 : cur-1);
+
+// 비교 구간에서 업종을 누르면 그 업종이 맨 위로 오고, 아래 질문에서도 골라 둔다
+$('#pick').querySelectorAll('button').forEach(b => b.onclick = () => {
+  const n = b.textContent;
+  if (n==='기타') { go(0,false); return $('#apply').scrollIntoView(); }
+  mark($('#pick'), n);
+  const it = $(`.it[data-n="${n}"]`); $('#grid').prepend(it); it.append($('#see')); $('#see').textContent = n + ' 기획서 무료로 보기';
+  ans.biz = n; mark(steps[0], n); $('#etc').hidden = true;
+  if (ans.shoot) show(); // 이미 본 기획서가 있으면 새 업종으로 바꿔 둔다
+  go(ans.shoot ? 5 : 1, false);
+});
+
+// 상담: 시트에 남기고 카카오톡 채널을 연다. 시트 저장이 안 돼도 카톡은 열어 상담을 놓치지 않는다
+const rid = 'R' + new Date().toISOString().slice(2,19).replace(/[-:]/g,'').replace('T','-') + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim();
+  const fail = (n,m) => { $('#err').textContent = m; f.elements[n].focus(); };
+  $('#err').textContent = '';
+  if (!v('biz_name')) return fail('biz_name','상호를 적어 주세요.');
+  if (!v('person')) return fail('person','담당자 성함을 적어 주세요.');
+  if (!f.elements.agree.checked) return fail('agree','개인정보 수집·이용에 동의해 주세요.');
+  const utm = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_')).map(x => x.join('=')).join('&');
+  const data = { type:'apply', rid, from:'reels', name:v('person'), biz_name:v('biz_name'), tel:'', insta:v('insta'),
+    biz: ans.biz==='기타' ? ans.etc : ans.biz, goal:'릴스 카톡 상담', agree:'Y', memo:`인스타: ${ans.now} / 바라는 것: ${ans.goal} / 자주 묻는 말: ${ans.ask || '없음'} / 촬영: ${ans.shoot} / 기획서: ${$('#pT').textContent}${utm ? ' / 광고: '+utm : ''}` };
+  // 누른 직후에만 복사가 된다. 실패해도 카톡은 그대로 연다
+  try { navigator.clipboard.writeText(`상호: ${data.biz_name}\n성함: ${data.name}\n업종: ${data.biz}`).catch(()=>{}); } catch {}
+  px('ReelsLead');
+  const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = '카톡 여는 중';
+  if (ENDPOINT && (!LOCAL || location.search.includes('save=1'))) { try { await Promise.race([fetch(ENDPOINT,{method:'POST',body:JSON.stringify(data),keepalive:true}), new Promise(r => setTimeout(r,2500))]); } catch {} }
+  else if (LOCAL) console.info('[미리보기] 저장하지 않음', data);
+  if (KAKAO_URL) location.href = KAKAO_URL;
+  else $('#err').textContent = LOCAL ? '미리보기입니다. 공개하면 여기서 카카오톡 채널이 열립니다.' : '지금은 카톡 연결이 되지 않습니다. flowads.official@gmail.com으로 보내 주세요.';
+  b.disabled = false; b.textContent = '카톡으로 상담받기';
+});
+/* 이유 구간: 화면에 들어오면 한 번만 떠오른다 */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const why = document.querySelector('.why');
+  why.classList.add('mo');
+  const wio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); wio.unobserve(e.target); } }), {threshold:.15});
+  why.querySelectorAll('li').forEach(li => wio.observe(li));
+  const pics = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); pics.unobserve(e.target); } }), {threshold:.6});
+  why.querySelectorAll('.pic').forEach(x => pics.observe(x));
+  const bump = document.querySelector('.bump'); bump.classList.add('mo');
+  const bio = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e,i) => { bio.unobserve(e.target); setTimeout(() => e.target.classList.add('in'), i*450); }), {rootMargin:'0px 0px -12% 0px'});
+  bump.querySelectorAll('p').forEach(p => bio.observe(p));
+  const lit = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin:'0px 0px -40% 0px',threshold:1});
+  bump.querySelectorAll('p:not(.end)').forEach(p => lit.observe(p));
+}
+</script>
+</body>
+</html>
