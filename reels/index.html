@@ -127,7 +127,15 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:
 .flow>li:before{content:attr(data-n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--dark);font-size:17px;font-weight:800;display:grid;place-items:center}
 .flow>li:not(:last-child):after{content:"";position:absolute;left:16px;top:42px;bottom:8px;width:2px;background:#3a3a3a}
 .flow h3{font-size:clamp(20px,5.4vw,24px);font-weight:750}
-.flow p{margin-top:6px}
+.flow p{margin-top:6px}.flow p{word-break:keep-all}.joy h3{font-size:clamp(23px,6.3vw,30px);line-height:1.4;word-break:keep-all}.joy .card{position:relative;margin-top:24px;max-width:460px;padding:24px 0 0;border-radius:24px;background:#ececec;overflow:hidden}.joy img{display:block;width:92%;height:auto;margin:0 0 0 auto}
+.joy .noti{position:absolute;right:3.5%;bottom:25.5%;display:flex;align-items:center;gap:7px;padding:7px 11px 7px 8px;border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(0,0,0,.2);color:#111;font-size:clamp(12.5px,3.4vw,16px);font-weight:750;line-height:1.28;letter-spacing:-.03em;white-space:nowrap;transform-origin:60% 100%}
+.joy .noti::after{content:"";position:absolute;left:54%;bottom:-6px;width:13px;height:13px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.joy .noti small{display:block;margin-top:1px;font-size:.84em;font-weight:500;color:#666}
+.joy .noti img{width:clamp(24px,6.6vw,32px);margin:0;flex:none}
+.joy .ring{position:absolute;left:62.5%;bottom:13.5%;width:27%;height:auto}
+.joy .wait .noti,.joy .wait .ring{opacity:0}
+.joy .go .noti{animation:pop .5s .25s both}.joy .go .ring{animation:ring .7s .55s both}
+@keyframes ring{0%{opacity:0}15%{opacity:1;transform:translateX(-3px)}30%{transform:translateX(3px)}45%{transform:translateX(-3px)}60%{transform:translateX(3px)}80%{transform:translateX(-1px)}100%{opacity:1;transform:none}}
 
 .deal{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--line)}
 .deal li{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.5;color:#dcdcdc}
@@ -298,7 +306,8 @@ fbq('trackCustom','ReelsView');
       <li data-n="1"><h3>기획서를 보내 드립니다</h3></li>
       <li data-n="2"><h3>가이드대로 찍어 보내 주세요</h3><p>기획서에 맞게 촬영 가이드를 보내 드립니다.</p></li>
       <li data-n="3"><h3>편집은 저희가 합니다</h3><p>더 이상 편집하느라 시간 쓰지 마세요.</p></li>
-      <li data-n="4"><h3>그대로 올리시면 끝!</h3><p>완성본 영상&nbsp;/ 함께 올릴 글&nbsp;/ 해시태그&nbsp;/ 고정댓글까지</p></li>
+      <li data-n="4"><h3>그대로 올리기만 하세요</h3><p>완성본 영상&nbsp;/ 함께 올릴 글&nbsp;/ 해시태그&nbsp;/ 고정댓글까지 모두 드립니다.</p></li>
+      <li data-n="5" class="joy"><h3>영상 걱정은 끝!<br>이제 고객에게만 <em>집중</em>하세요.</h3><div class="card"><img src="a/happy.png" alt="휴대폰을 내려놓고 두 손을 번쩍 들며 기뻐하는 사장님 일러스트" width="1056" height="924" loading="lazy"><svg class="ring" viewBox="0 0 120 40" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M13 13q-5 8 0 16M5 9q-8 12 0 24M107 13q5 8 0 16M115 9q8 12 0 24"/></svg><p class="noti"><img src="a/insta.png" alt="인스타그램" width="224" height="224"><span>새 예약 문의<small>방금 도착</small></span></p></div></li>
     </ol>
   </div>
 </div></section>
@@ -604,6 +613,13 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   bump.querySelectorAll('p').forEach(p => bio.observe(p));
   const lit = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin:'0px 0px -40% 0px',threshold:1});
   bump.querySelectorAll('p:not(.end)').forEach(p => lit.observe(p));
+}
+
+/* 5번 그림: 화면에 들어오면 알림이 한 번 울린다 */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const jc = document.querySelector('.joy .card'); jc.classList.add('wait');
+  const jio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { jc.classList.remove('wait'); jc.classList.add('go'); jio.disconnect(); } }, {threshold:.6});
+  jio.observe(jc);
 }
 </script>
 </body>
