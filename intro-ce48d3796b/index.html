@@ -126,6 +126,8 @@ body{background:var(--bg);color:var(--fg);
 .sgrid{margin-top:12px;display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:768px){.sgrid{grid-template-columns:repeat(3,1fr)}}
 .sgrid figure{margin:0}
+.sgrid.one{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+.sgrid.one figcaption{margin-top:10px;line-height:1.6}
 .sgrid img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #cfd8c0}
 .sgrid figcaption{margin-top:6px;font-size:.8125rem;font-weight:600;color:#20291a;text-align:center}
 .result{margin-top:28px;padding-top:24px;border-top:1px solid #cfd8c0;display:flex;flex-direction:column}
@@ -377,11 +379,9 @@ body{background:var(--bg);color:var(--fg);
       <div><dt>시작 전</dt><dd>유튜브를 운영하고 계셨지만<br>만족스러운 성과가 없어 고민하시던 중,<br>소개로 함께하게 된 원장님입니다.</dd></div>
       <div><dt>시작 후</dt><dd>환자가 실제로 검색하는 말을 찾아,<br>그 검색 결과에 영상이 보이도록<br>기획했습니다.</dd></div>
     </dl>
-    <p class="slabel">「팔자주름」 관련 검색 결과<br>라임색 테두리가 저희가 만든 영상입니다</p>
-    <div class="sgrid">
-      <figure><img src="a/search1.png" alt="「팔자주름 시술」 유튜브 검색 결과. 저희가 만든 영상이 위쪽에 보입니다. 다른 영상과 병원 정보는 가려져 있습니다." loading="lazy" decoding="async"><figcaption>「팔자주름 시술」</figcaption></figure>
-      <figure><img src="a/search2.png" alt="「팔자주름 울쎄라」 유튜브 검색 결과. 저희가 만든 영상이 위쪽에 보입니다. 다른 영상과 병원 정보는 가려져 있습니다." loading="lazy" decoding="async"><figcaption>「팔자주름 울쎄라」</figcaption></figure>
-      <figure><img src="a/search3.png" alt="「팔자주름 없애는법」 유튜브 검색 결과. 저희가 만든 영상이 위쪽에 보입니다. 다른 영상과 병원 정보는 가려져 있습니다." loading="lazy" decoding="async"><figcaption>「팔자주름 없애는법」</figcaption></figure>
+    <p class="slabel">실제 유튜브 검색 결과를 가린 화면<br>라임색 테두리가 저희가 만든 영상입니다</p>
+    <div class="sgrid one">
+      <figure><img src="a/search-masked-261226.png" width="812" height="520" alt="유튜브 검색 결과. 저희가 만든 영상이 보입니다. 검색어와 영상 제목은 가려져 있습니다." loading="lazy" decoding="async"><figcaption>검색어 세 개로 찾아봐도<br>모두 이 영상이 나왔습니다.<br>어느 병원인지 드러날 수 있어<br>검색어와 제목, 썸네일은 가렸습니다.</figcaption></figure>
     </div>
     <div class="talk">
       <img src="a/youtube-visit.png" alt="유튜브를 보고 방문한 신환이 300만 원 패키지를 결제했다고 전한 원장님의 메시지. 개인 정보는 가려져 있습니다." loading="lazy" decoding="async">
@@ -417,7 +417,7 @@ body{background:var(--bg);color:var(--fg);
   <div class="ggrid" data-sort>
     <figure class="gcard" data-dept="치과" data-reveal><span class="dept">치과</span><p class="gname">교정 전문 치과</p><img src="a/graph1_notitle.png" alt="강남 치과(교정) 그래프. 유튜브 시작 시점 이후 선이 올라갑니다." loading="lazy" decoding="async"></figure>
     <figure class="gcard" data-dept="치과" data-reveal><span class="dept">치과</span><p class="gname">1인 치과</p><img src="a/graph2_notitle.png" alt="수원 치과 그래프. 유튜브 시작 시점 이후 선이 올라갑니다." loading="lazy" decoding="async"></figure>
-    <figure class="gcard" data-dept="피부과" data-reveal><span class="dept">피부과</span><p class="gname">피부과</p><img src="a/graph4_notitle.png" alt="잠실 피부과(흉터 치료) 그래프. 유튜브 시작 시점 이후 선이 올라갑니다." loading="lazy" decoding="async"></figure>
+    <figure class="gcard" data-dept="피부과" data-reveal><span class="dept">피부과</span><p class="gname">피부과</p><img src="a/graph4_notitle.png" alt="피부과 그래프. 유튜브 시작 시점 이후 선이 올라갑니다." loading="lazy" decoding="async"></figure>
     <figure class="gcard" data-dept="피부과 미용" data-reveal><span class="dept">미용의원</span><p class="gname">미용의원</p><img src="a/graph3_notitle.png" alt="압구정 미용의원(필러) 그래프. 유튜브 시작 시점 이후 선이 올라갑니다." loading="lazy" decoding="async"></figure>
   </div>
 </div></section>
